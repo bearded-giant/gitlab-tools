@@ -8,7 +8,7 @@ Command-line and TUI tools for GitLab pipeline monitoring and exploration.
 
 ## Tools
 
-This repository contains two GitLab tools as submodules:
+This repository contains two tools as submodules:
 
 ### [gitlab-cli](https://github.com/bearded-giant/gitlab-cli)
 
@@ -19,9 +19,9 @@ Command-line interface for exploring GitLab pipelines, merge requests, and job s
 - Pipeline progress tracking
 - Failed job analysis
 
-### [gitlab-monitor](https://github.com/bearded-giant/gitlab-monitor)
+### [forgehand](https://github.com/bearded-giant/forgehand)
 
-K9s-style Terminal User Interface for real-time pipeline monitoring.
+K9s-style Terminal User Interface for GitLab and GitHub pipelines and merge requests. Its submodule folder is `gitlab-monitor/`.
 
 - Interactive navigation with arrow keys
 - Real-time auto-refresh
@@ -50,7 +50,7 @@ Both tools can be installed independently:
 cd gitlab-cli
 pip install .
 
-# Install TUI monitor
+# Install the TUI
 cd ../gitlab-monitor
 pip install .
 ```
@@ -71,8 +71,8 @@ export GITLAB_PROJECT=group/project
 # CLI - check current branch pipelines
 gitlab-cli branch $(git branch --show-current)
 
-# TUI - interactive monitoring
-gitlab-monitor
+# TUI - pipelines and merge requests
+forgehand
 ```
 
 ## Updating Submodules
@@ -88,7 +88,7 @@ git submodule update --remote --merge
 Each tool has its own repository. Please submit issues and pull requests to the respective repositories:
 
 - [gitlab-cli](https://github.com/bearded-giant/gitlab-cli)
-- [gitlab-monitor](https://github.com/bearded-giant/gitlab-monitor)
+- [forgehand](https://github.com/bearded-giant/forgehand)
 
 ## License
 

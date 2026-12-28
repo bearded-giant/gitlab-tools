@@ -4,12 +4,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Repository Structure
 
-This is a **parent repository** containing two independent GitLab tools as **git submodules**:
+This is a **parent repository** containing two independent tools as **git submodules**:
 
 | Submodule | Command | Purpose | UI |
 |-----------|---------|---------|-----|
 | `gitlab-cli/` | `gl` / `gitlab-cli` | CLI for pipelines, MRs, jobs, code search | Plain terminal output |
-| `gitlab-monitor/` | `glmon` / `gitlab-monitor` | K9s-style TUI for real-time pipeline monitoring | Textual TUI |
+| `gitlab-monitor/` (repo `forgehand`) | `forgehand` / `fh` (aliases `glmon`, `gitlab-monitor`) | K9s-style TUI for GitLab and GitHub pipelines and MRs | Textual TUI |
 
 Each submodule is an independent Python package with its own setup, dependencies, and (in gitlab-cli's case) its own CLAUDE.md. There are no cross-dependencies between them.
 
@@ -38,7 +38,7 @@ python test_cache.py          # cache performance
 python test_git_detection.py  # git remote URL parsing
 ```
 
-### gitlab-monitor tests
+### forgehand tests
 ```bash
 cd gitlab-monitor && make test   # pytest via uv; test_*.py
 ```
@@ -63,8 +63,8 @@ Both support config files in `~/.config/<tool-name>/config.json`.
 - **Single dependency**: `python-gitlab>=3.0.0`
 - **See**: `gitlab-cli/CLAUDE.md` for detailed command patterns and API usage
 
-### gitlab-monitor (`glmon`)
-- **Entry point**: `gitlab_monitor/tui.py:main()`
+### forgehand (`forgehand` / `fh`, folder `gitlab-monitor/`)
+- **Entry point**: `forgehand/tui.py:main()`
 - **Home**: `MyWorkScreen` (cross-project: favorite repos + my open MRs grouped by source branch). It's the default landing and module 1 (no last-view restore — always opens here). `<esc>`/`C-c` quit the app; `q` is back-only (no-op with a hint on home screens). Explicit `-p`/`GITLAB_PROJECT` skips it and opens that project's pipelines.
 - **Screen hierarchy**: `MyWorkScreen` → `ProjectHubScreen` / `MergeRequestDetailScreen`; `ProjectSelectScreen` → `PipelineListScreen` → `JobListScreen` → `JobDetailScreen` / `FailedJobsScreen`; MR side: `MyMergeRequestsScreen` / `ProjectMergeRequestsScreen` → `MergeRequestDetailScreen`
 - **Key dispatch**: screens do NOT use Textual `BINDINGS`. `ScreenBase.on_key` reads per-screen `KEY_MAP = {key: action}` dict → calls `action_{name}`. Keys case-sensitive (`"a"` ≠ `"A"`).
@@ -72,7 +72,7 @@ Both support config files in `~/.config/<tool-name>/config.json`.
 - **Styling**: Catppuccin Mocha theme via Textual CSS
 - **Dependencies**: `python-gitlab>=3.0.0`, `textual>=0.41.0`, `rich>=13.0.0`
 - **Module layout**: `tui.py` (screens/app, ~4500 lines), `api.py` (`GitLabAPI`), `formatting.py` (Rich text/badge helpers), `config.py`, `constants.py`
-- **Background jobs**: `reviewd.py` (`glmon-reviewd`, review poller) and `jirad.py` (`glmon-jirad`, Jira ticket per MR); both run under launchd from `launchd/`
+- **Background jobs**: `reviewd.py` (`forgehand-reviewd`, review poller) and `jirad.py` (`forgehand-jirad`, Jira ticket per MR); both run under launchd from `launchd/`
 
 ## Working with Submodules
 

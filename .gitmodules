@@ -3,4 +3,4 @@
 	url = git@github.com:bearded-giant/gitlab-cli.git
 [submodule "gitlab-monitor"]
 	path = gitlab-monitor
-	url = git@github.com:bearded-giant/gitlab-monitor.git
+	url = git@github.com:bearded-giant/forgehand.git
