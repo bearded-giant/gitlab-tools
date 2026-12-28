@@ -9,7 +9,7 @@ This is a **parent repository** containing two independent tools as **git submod
 | Submodule | Command | Purpose | UI |
 |-----------|---------|---------|-----|
 | `gitlab-cli/` | `gl` / `gitlab-cli` | CLI for pipelines, MRs, jobs, code search | Plain terminal output |
-| `gitlab-monitor/` (repo `forgehand`) | `forgehand` / `fh` (aliases `glmon`, `gitlab-monitor`) | K9s-style TUI for GitLab and GitHub pipelines and MRs | Textual TUI |
+| `gitlab-monitor/` (repo `forgehand`) | `forgehand` / `fh` | K9s-style TUI for GitLab and GitHub pipelines and MRs | Textual TUI |
 
 Each submodule is an independent Python package with its own setup, dependencies, and (in gitlab-cli's case) its own CLAUDE.md. There are no cross-dependencies between them.
 
