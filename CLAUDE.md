@@ -69,6 +69,7 @@ Both support config files in `~/.config/<tool-name>/config.json`.
 - **Screen hierarchy**: `MyWorkScreen` → `ProjectHubScreen` / `MergeRequestDetailScreen`; `ProjectSelectScreen` → `PipelineListScreen` → `JobListScreen` → `JobDetailScreen` / `FailedJobsScreen`; MR side: `MyMergeRequestsScreen` / `ProjectMergeRequestsScreen` → `MergeRequestDetailScreen`
 - **Key dispatch**: screens do NOT use Textual `BINDINGS`. `ScreenBase.on_key` reads per-screen `KEY_MAP = {key: action}` dict → calls `action_{name}`. Keys case-sensitive (`"a"` ≠ `"A"`).
 - **API wrapper**: `GitLabAPI` (`api.py`) wraps python-gitlab calls
+- **MR or PR**: never hardcode "MR" or `!12` in UI text; use `mr_term` / `mr_num` / `mr_label` (`github_api.py`) with the project path, plain "PR" on cross-project screens. `test_terms.py` enforces it
 - **Styling**: Catppuccin Mocha theme via Textual CSS
 - **Dependencies**: `python-gitlab>=3.0.0`, `textual>=0.41.0`, `rich>=13.0.0`
 - **Module layout**: `tui.py` (screens/app, ~4500 lines), `api.py` (`GitLabAPI`), `formatting.py` (Rich text/badge helpers), `config.py`, `constants.py`
